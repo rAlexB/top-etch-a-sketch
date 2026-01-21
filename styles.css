@@ -31,6 +31,7 @@ button {
     background-color: white;
     display: flex;
     flex-wrap: wrap;
+    flex-shrink: 1;
     align-content: start;
     height: 1024px;
     width: 1024px;
@@ -45,6 +46,7 @@ button {
     border: 0.5px solid black;
     margin: 0;
     padding: 0;
-    width: 62px;
-    height: 62px;
+    flex: 1 1 32px;
+    flex-shrink: 1;
+    aspect-ratio: 1;
 }
