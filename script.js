@@ -4,8 +4,10 @@ const gameGridContainer = document.querySelector(".game-grid-container")
 let darkness = 1.0;
 
 gameGridSizeBtn.addEventListener("click", () => {
-    const size = prompt("Insert the number that represents the grid line and column numbers:");
-    //TODO method that validates if the input is valid within the grid measurements 
+    let size = prompt("Insert the number that represents the grid line and column numbers:");
+    while (isNaN(size)) {
+        size = prompt("Your input was invalid, try again!");
+    }
     createGrid(size);
 })
 
@@ -63,7 +65,6 @@ function randomNumber (max) {
 }
 
 function resetGrid() {
-    //TODO it doesn't remove all previous children
     while (gameGridContainer.lastElementChild) {
         gameGridContainer.removeChild(gameGridContainer.lastElementChild);
     }
