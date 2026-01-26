@@ -40,13 +40,11 @@ button {
     margin-bottom: 60px;
 }
 
-
 .grid-element{
     background-color: white;
+    box-sizing: border-box;
     border: 0.5px solid black;
     margin: 0;
     padding: 0;
-    flex: 1 1 32px;
-    flex-shrink: 1;
     aspect-ratio: 1;
 }

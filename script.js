@@ -16,6 +16,7 @@ function createGrid (lineAndColumnNumber = 16) {
     for(let i = 1; i <= gridSize; i++) {
         const gridElement = document.createElement("div");
         gridElement.classList.add("grid-element");
+        gridElement.style.flexBasis = `${getGridElemWidth(gridSize)}px`; 
         gridElement.addEventListener("mouseover", () => {
             const newBgColor = darkenRandomRgbColor(randomRgbColor());
             gridElement.style.backgroundColor = `rgba(${newBgColor[0]},${newBgColor[1]},${newBgColor[2]})`;
@@ -36,6 +37,14 @@ function darkenRandomRgbColor (randomColors) {
         darkness = darkness.toFixed(1);
     }
     return finalColors
+}
+
+function getGridElemWidth (numElements) {
+    const containerWidth = gameGridContainer.getBoundingClientRect().width;
+    const containerHeight = gameGridContainer.getBoundingClientRect().height;
+    console.log(containerWidth);
+
+    return containerHeight/Math.sqrt(numElements);
 }
 
 function randomRgbColor () {
