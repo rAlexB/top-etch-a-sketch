@@ -64,9 +64,7 @@ function randomNumber (max) {
 
 function resetGrid() {
     //TODO it doesn't remove all previous children
-    const gameGridContainerArray = Array.from(gameGridContainer);
-
-    gameGridContainerArray.forEach(element => {
-        gameGridContainerArray.remove(element);
-    });
+    while (gameGridContainer.lastElementChild) {
+        gameGridContainer.removeChild(gameGridContainer.lastElementChild);
+    }
 }
